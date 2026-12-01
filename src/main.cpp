@@ -24,7 +24,7 @@ void setup() {
     if (wifibegin == WiFiStatus::OK) {
         configTzTime("JST-9", "ntp.nict.jp");
     }
-    if (wifibegin == WiFiStatus::UNSET) {
+    if (wifibegin != WiFiStatus::OK) {
         WiFiManager::beginSetting();
         Serial.println("Wi-Fi Settings Required");
         String ipText = "IP: " + WiFi.softAPIP().toString();
